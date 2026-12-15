@@ -1,4 +1,5 @@
-\documentclass[12pt,a4j,openright]{jbook}
+\documentclass[12pt,a4j,openright]{ujbook}
+% Tip: For electronic-only PDF submission, consider adding `oneside` to avoid blank even pages.
 
 \usepackage{ThesisStyleJ}
 %\usepackage{showframe} %显示文档框架，用于检查内容是否超出页面布局
@@ -17,9 +18,14 @@
 \let\ps@empty\ps@plain %让空白页显示页码
 \makeatother
 
-\include{Chapters/Abstract}　%摘要
+\include{Chapters/Abstract} %摘要
 
 %%%%%%%%%%%%%%%%图片、表格、术语列表%%%%%%%%%%%%%%%
+% Official JAIST order: Abstract -> Table of Contents -> List of Figures -> List of Tables -> Glossaries
+\tableofcontents %插入目录
+\listoffigures %插入图片列表
+\listoftables %插入表格列表
+
 \renewcommand{\acronymname}{略 語 表} %设置缩写列表名称
 \renewcommand{\symbolname}{符 号 表} %设置符号列表名称
 
@@ -27,10 +33,6 @@
 \setglossarystyle{clong} %设置列表风格,首字母不大写
 \printglossary[type=symbols] %插入符号列表
 \glsresetall %重置术语列表的引用
-
-\listoffigures %插入图片列表
-\listoftables %插入表格列表
-\tableofcontents %插入目录
 %%%%%%%%%%%%%%%%%图片、表格、术语列表end%%%%%%%%%%%%
 
 \cleardoublepage

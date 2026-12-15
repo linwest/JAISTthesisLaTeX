@@ -3,7 +3,7 @@
 \usepackage{etoolbox} %etoolbox包含\patchcmd，用于修改命令
 \setcounter{secnumdepth}{3} %章节编号深度为3，为subsubsection编号
 \usepackage{amsmath, amssymb} %数学公式宏包
-\usepackage[dvipdfmx]{graphicx, epsfig} %图片相关宏包 
+\usepackage[dvipdfmx]{graphicx} %图片相关宏包 
 \usepackage{subfigure} %图片相关宏包
 \usepackage{cite} %引用文献宏包
 
@@ -49,7 +49,7 @@
 
 %%%%%%%%%%%%%%目录中的附录样式end%%%%%%%%%%%%%%%%%
 
-\usepackage[dvipdfm]{hyperref} %给交叉引用添加超链接
+\usepackage[dvipdfmx]{hyperref} %给交叉引用添加超链接
 
 \usepackage{pxjahyper} %支持日文书签
 
@@ -69,17 +69,21 @@
 
 \makeatletter
 
-\patchcmd{\@cftmakeloftitle}{\cftloftitlefont\listfigurename}{ %修改图片列表
-		\protect 
+\renewcommand{\@cftmakeloftitle}{%
+\addpenalty \@secpenalty \@cftpagestyle
+	{\interlinepenalty \@M {
 		\chapter*{\cftloftitlefont\listfigurename} %为列表重新开始一章
 		\addcontentsline{toc}{chapter}{\listfigurename} %将列表加入目录
-	}{}{}
+		}{\cftafterloftitle }\cftmarklof \par \nobreak \vskip \cftafterloftitleskip \@afterheading }
+	}
 
-\patchcmd{\@cftmakelottitle}{\cftlottitlefont\listtablename}{ %修改表格列表
-		\protect 
+\renewcommand{\@cftmakelottitle}{%
+\addpenalty \@secpenalty \@cftpagestyle
+	{\interlinepenalty \@M {
 		\chapter*{\cftlottitlefont\listtablename} %为列表重新开始一章
 		\addcontentsline{toc}{chapter}{\listtablename} %将列表加入目录
-	}{}{}
+		}{\cftafterlottitle }\cftmarklot \par \nobreak \vskip \cftafterlottitleskip \@afterheading }
+	}
 	
 \renewcommand{\@cftmaketoctitle}{
 \addpenalty \@secpenalty \@cftpagestyle 
@@ -123,7 +127,10 @@
 
 
 %%%%%%%%%%%%%%%%%%术语列表%%%%%%%%%%%%%%%%%
-\usepackage[nonumberlist, toc, acronym]{glossaries}  
+% Workaround for datatool v3 l3regex error under pTeX/upTeX in TeX Live 2025/2026
+\usepackage{iftex}
+\ifpTeX\RequirePackage{datatool-base}[=2019-09-27]\else\ifupTeX\RequirePackage{datatool-base}[=2019-09-27]\fi\fi
+\usepackage[nonumberlist, toc, acronym]{glossaries}
 \renewcommand{\glspostdescription}{} %去掉默认 description 后的句号
 \renewcommand{\glsgroupskip}{} %不用分组。默认同一字母开头的符号被归为一组，不同组之间的条目有较大空白。 
 
@@ -138,26 +145,29 @@
 \setlength{\glsnamewidth}{0.15\textwidth} %术语列表名称宽度
 \setlength{\glsdescwidth}{\dimexpr(\textwidth-\glsnamewidth-4\tabcolsep)\relax} %术语列表详细介绍宽度
 
-\renewenvironment{theglossary}%
-     {\begin{longtable}{p{\glsnamewidth}p{\glsdescwidth}}}
-     %
-     {\end{longtable}}%
-\renewcommand{\glossaryheader}{}%
-\renewcommand{\glsgroupheading}[1]{}%
-\renewcommand{\glossarysubentryfield}[6]{%
-     & \glstarget{##2}{\strut}##4\glspostdescription\space ##6\\}%
-     
-\newglossarystyle{clongUC}{ %自定义一个首字母大写的列表风格
-	\renewcommand{\glossaryentryfield}[5]{%
-    \glstarget{##1}{##2} & \makefirstuc{##3} \glspostdescription \space ##5\\}%  
+\newglossarystyle{clongUC}{ %自定义一个首字母大写的列表风格（兼容 glossaries >= 4.50）
+  \renewenvironment{theglossary}%
+    {\begin{longtable}{p{\glsnamewidth}p{\glsdescwidth}}}%
+    {\end{longtable}}%
+  \renewcommand*{\glossaryheader}{}%
+  \renewcommand*{\glsgroupheading}[1]{}%
+  \renewcommand*{\glossentry}[2]{%
+    \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} & \makefirstuc{\glossentrydesc{##1}}\glspostdescription\space ##2\tabularnewline
+  }%
+  \renewcommand*{\subglossentry}[3]{%
+    & \glssubentryitem{##2}\glstarget{##2}{\strut}\glossentrydesc{##2}\glspostdescription\space ##3\tabularnewline
+  }%
+  \renewcommand*{\glsgroupskip}{}%
 }
 
-\newglossarystyle{clong}{ %自定义一个普通列表风格
-  \renewcommand{\glossaryentryfield}[5]{%
-    \glstarget{##1}{##2} & ##3  \glspostdescription \space ##5\\}%
+\newglossarystyle{clong}{ %自定义一个普通列表风格（兼容 glossaries >= 4.50）
+  \setglossarystyle{clongUC}%
+  \renewcommand*{\glossentry}[2]{%
+    \glsentryitem{##1}\glstarget{##1}{\glossentryname{##1}} & \glossentrydesc{##1}\glspostdescription\space ##2\tabularnewline
+  }%
 }
 
-\glossarystyle{clongUC} % 设置列表风格
+\setglossarystyle{clongUC} % 设置列表风格
 %%%%%%%%%%%%%%%%%%术语列表风格end%%%%%%%%%%%%%%%%%
 
 
