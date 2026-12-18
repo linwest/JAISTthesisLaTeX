@@ -1,4 +1,6 @@
 \documentclass[12pt,a4paper,openright]{book}
+% Tip: For electronic-only PDF submission (current JAIST default), consider adding `oneside`
+% to avoid blank even pages: \documentclass[12pt,a4paper,oneside]{book}
 
 \usepackage{ThesisStyle} %样式模板
 
@@ -22,6 +24,11 @@
 \titleStyleList
 
 %%%%%%%%%%%%%%%%图片、表格、术语列表%%%%%%%%%%%%%%%
+% Official JAIST order: Abstract -> Table of Contents -> List of Figures -> List of Tables -> Glossaries
+\tableofcontents %插入目录
+\listoffigures %插入图片列表
+\listoftables %插入表格列表
+
 \renewcommand{\acronymname}{List of Abbreviations} %设置缩写列表名称
 \renewcommand{\symbolname}{List of Symbols} %设置符号列表名称
 
@@ -29,10 +36,6 @@
 \setglossarystyle{clong} %设置列表风格,首字母不大写
 \printglossary[type=symbols] %插入符号列表
 \glsresetall %重置术语列表的引用
-
-\listoffigures %插入图片列表
-\listoftables %插入表格列表
-\tableofcontents %插入目录
 %%%%%%%%%%%%%%%%图片、表格、术语列表end%%%%%%%%%%%%
 
 \cleardoublepage
